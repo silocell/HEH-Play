@@ -14,43 +14,44 @@ if ((/^lab\./i.test(location.hostname) || /^\/HEH-(Homework|Launchpad)-Lab(\/|$)
 <style>
 /* Every game in one place. On the lab, the lab games are live; anything
    not yet on the real site is marked so testers know what they're trying. */
-:root{ --bg:#f3f5fb; --card:#fff; --ink:#151a2d; --soft:#5b6380; --rule:#e2e6f2; --bar:#141a33; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0e1120; --card:#171b2e; --ink:#e7eaf6; --soft:#9aa3c2; --rule:#272d47; --bar:#0a0d1a; } }
-:root[data-theme="dark"]{ --bg:#0e1120; --card:#171b2e; --ink:#e7eaf6; --soft:#9aa3c2; --rule:#272d47; --bar:#0a0d1a; }
+:root{ --bg:#FBF8F3; --card:#FDFCF9; --ink:#14172E; --soft:#485293; --rule:#E0E3F4; --bar:#151932; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0E1020; --card:#151930; --ink:#E7E9F6; --soft:#9198CB; --rule:#22284C; --bar:#0A0C1A; } }
+:root[data-theme="dark"]{ --bg:#0E1020; --card:#151930; --ink:#E7E9F6; --soft:#9198CB; --rule:#22284C; --bar:#0A0C1A; }
 *{box-sizing:border-box} html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-.labbar{display:none;background:#7c3aed;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-align:center;padding:5px 12px;text-transform:uppercase}
-.labbar a{color:#fff;text-transform:none;letter-spacing:0;margin-left:10px} html.lab .labbar{display:block}
-.top{background:var(--bar);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px}
-.top b{font-size:1.15rem} .top .sp{flex:1} .top a{color:#c7cbe0;font-size:.85rem;text-decoration:none}
+.labbar{display:none;background:#BE69B6;color:#FDFCF9;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-align:center;padding:5px 12px;text-transform:uppercase}
+.labbar a{color:#FDFCF9;text-transform:none;letter-spacing:0;margin-left:10px} html.lab .labbar{display:block}
+.top{background:var(--bar);color:#FDFCF9;display:flex;align-items:center;gap:12px;padding:12px 18px}
+.top b{font-size:1.15rem} .top .sp{flex:1} .top a{color:#C3C7E4;font-size:.85rem;text-decoration:none}
 main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
 h1{margin:0 0 4px} .muted{color:var(--soft)}
 h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--soft);margin:26px 0 10px}
 [hidden]{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
 .game{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
-.game:hover{transform:translateY(-2px);border-color:#6366f1}
-.icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;flex:none;color:#fff}
+.game:hover{transform:translateY(-2px);border-color:#7C88D8}
+.icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;flex:none;color:#FDFCF9}
 .game b{display:block;font-size:1.08rem}
 .game p{margin:4px 0 6px;color:var(--soft);font-size:.9rem}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;background:var(--rule);color:var(--soft)}
-.tag.live{background:#dcfce7;color:#166534} .tag.lab{background:#ede9fe;color:#5b21b6}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.live{background:#14532d;color:#bbf7d0} :root:not([data-theme="light"]) .tag.lab{background:#3b0764;color:#ddd6fe} }
-:root[data-theme="dark"] .tag.live{background:#14532d;color:#bbf7d0} :root[data-theme="dark"] .tag.lab{background:#3b0764;color:#ddd6fe}
+.tag.live{background:#E3F5F0;color:#1F5C4A} .tag.lab{background:#EEF0F9;color:#92458A}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.live{background:#1B4C3D;color:#C7EBE0} :root:not([data-theme="light"]) .tag.lab{background:#4B2047;color:#E0E3F4} }
+:root[data-theme="dark"] .tag.live{background:#1B4C3D;color:#C7EBE0} :root[data-theme="dark"] .tag.lab{background:#4B2047;color:#E0E3F4}
 @media (prefers-reduced-motion: reduce){ .game{transition:none} .game:hover{transform:none} }
-.xbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
+.xbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#FDFCF9;
   font:700 22px/1 system-ui,sans-serif;text-decoration:none;border:2px solid rgba(255,255,255,.35);flex:none;margin-left:6px}
 .xbtn:hover{background:rgba(255,255,255,.26)}
-.xbtn:focus-visible{outline:3px solid #fde68a;outline-offset:2px}
+.xbtn:focus-visible{outline:3px solid #F3CD94;outline-offset:2px}
 </style>
 <script src="https://civilinitiatives.org/auth-store.js?b=20261026a"></script>
 <script src="https://civilinitiatives.org/games-gate.js?b=20261027h" data-kind="hub"></script>
 <link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261102a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"><link rel="stylesheet" href="https://chausima.com/type.css?v=1"><script src="https://chausima.com/skicons.js?v=1" defer></script>
 </head>
 <body>
 <div class="labbar">Lab — things here are being tried out and may break <a href="https://civilinitiatives.org/">back to the Launchpad</a></div>
-<div class="top"><b>🎮 Games</b><div class="sp"></div><a class="xbtn" href="https://civilinitiatives.org/" title="Back to the Launchpad" aria-label="Close and go back to the Launchpad">✕</a></div>
+<div class="top"><b><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4.4l-.5 4a2.4 2.4 0 0 1-4.2 1.2L14.8 16H9.2l-1.5 1.6a2.4 2.4 0 0 1-4.2-1.2l-.5-4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg> Games</b><div class="sp"></div><a class="xbtn" href="https://civilinitiatives.org/" title="Back to the Launchpad" aria-label="Close and go back to the Launchpad"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
 <main>
   <h1>Games</h1>
   <p class="muted">Every Launchpad game in one place. Most are built around schoolwork; the doodle games are purely for fun.</p>
@@ -61,36 +62,36 @@ h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--so
 var LAB = document.documentElement.classList.contains("lab");
 /* where: "live" = on the real site, "lab" = being tried on the lab. */
 var GAMES = [
-  { group:"Learn while you play", icon:"🚀", bg:"linear-gradient(135deg,#1d4ed8,#0284c7 50%,#059669)", name:"HWL Learning", url:"https://learn.civilinitiatives.org/",
+  { group:"Learn while you play", icon:"🚀", bg:"linear-gradient(135deg,#3B4CBA,#2A399F 50%,#217A60)", name:"HWL Learning", url:"https://learn.civilinitiatives.org/",
     says:"All the learning games in one place: Brainstorm Maths, XP Reader, Chemically Scientific, Word Passport, Word Dragons, Battle Stories, Map Quest, Gate Run and your progress.", tags:["All subjects"], where:"live" },
-  { group:"Make your own", icon:"🎮", bg:"linear-gradient(135deg,#0f766e,#0891b2 50%,#4f46e5)", name:"Game Maker", url:"https://sandbox.civilinitiatives.org/",
+  { group:"Make your own", icon:"🎮", bg:"linear-gradient(135deg,#1F6651,#293791 50%,#5F6ECC)", name:"Game Maker", url:"https://sandbox.civilinitiatives.org/",
     says:"Describe a game and Claude builds it for you. Play everyone else's too. Your first one is free.", tags:["Make", "New"], where:"live" },
-  { group:"Scratch games", icon:"💻", bg:"linear-gradient(135deg,#ff8a3d,#d9408f)", name:"HWLOS", url:"https://games.civilinitiatives.org/hwlos/",
+  { group:"Scratch games", icon:"💻", bg:"linear-gradient(135deg,#ECAE50,#ECAE50)", name:"HWLOS", url:"https://games.civilinitiatives.org/hwlos/",
     says:"A pretend computer made in TurboWarp: lock screen, start menu, a real web browser, Write, Calculator and Settings.", tags:["Computer","New"], where:"live" },
-  { group:"Scratch games", icon:"🤖", bg:"linear-gradient(135deg,#4b5ff0,#2f3fd0)", name:"Chatbot R", url:"https://games.civilinitiatives.org/chatbot-r/",
+  { group:"Scratch games", icon:"🤖", bg:"linear-gradient(135deg,#6877D3,#6877D3)", name:"Chatbot R", url:"https://games.civilinitiatives.org/chatbot-r/",
     says:"Chat with R, a robot made in Scratch. Ask it anything, play games, take a quiz, and teach it new words.", tags:["Chat","New"], where:"live" },
-  { group:"Scratch games", icon:"🚗", bg:"linear-gradient(135deg,#16a34a,#166534)", name:"VroomZoom Car Simulator", url:"https://games.civilinitiatives.org/sg-vroom.html",
+  { group:"Scratch games", icon:"🚗", bg:"linear-gradient(135deg,#2C8D70,#2C8D70)", name:"VroomZoom Car Simulator", url:"https://games.civilinitiatives.org/sg-vroom.html",
     says:"A real circuit: three laps, hidden checkpoints, and the grass is slow. W or up to go, A/D or arrows to steer.", tags:["Race"], where:"live" },
-  { group:"Scratch games", icon:"🌀", bg:"linear-gradient(135deg,#7c3aed,#4c1d95)", name:"The Maze of Confusion", url:"https://games.civilinitiatives.org/sg-maze.html",
+  { group:"Scratch games", icon:"🌀", bg:"linear-gradient(135deg,#BE69B6,#BE69B6)", name:"The Maze of Confusion", url:"https://games.civilinitiatives.org/sg-maze.html",
     says:"Three freshly generated neon mazes, sixty seconds for the lot. Walls stop you - the clock beats you.", tags:["Puzzle"], where:"live" },
-  { group:"Scratch games", icon:"🦆", bg:"linear-gradient(135deg,#f59e0b,#b45309)", name:"Ducks Rampage", url:"https://games.civilinitiatives.org/sg-ducks.html",
+  { group:"Scratch games", icon:"🦆", bg:"linear-gradient(135deg,#E6941A,#E6941A)", name:"Ducks Rampage", url:"https://games.civilinitiatives.org/sg-ducks.html",
     says:"The ducks are on the rampage! Dodge the angry yellow ones, catch the silver ones. Three hearts.", tags:["Dodge"], where:"live" },
-  { group:"Scratch games", icon:"🍉", bg:"linear-gradient(135deg,#be123c,#7c3aed)", name:"Fruit Slash", url:"https://games.civilinitiatives.org/sg-fruit.html",
+  { group:"Scratch games", icon:"🍉", bg:"linear-gradient(135deg,#B03420,#B03420)", name:"Fruit Slash", url:"https://games.civilinitiatives.org/sg-fruit.html",
     says:"Swipe to slice the fruit - but never the bomb. Three lives, and it speeds up as you score.", tags:["Fun"], where:"live" },
-  { group:"Scratch games", icon:"⚔️", bg:"linear-gradient(135deg,#059669,#1e2a6e)", name:"Gem Quest", url:"https://games.civilinitiatives.org/sg-quest.html",
+  { group:"Scratch games", icon:"⚔️", bg:"linear-gradient(135deg,#217A60,#217A60)", name:"Gem Quest", url:"https://games.civilinitiatives.org/sg-quest.html",
     says:"A tiny RPG: walk the meadow, spin your sword at the slimes, and bring home all three gems.", tags:["RPG","New"], where:"live" },
-  { group:"Scratch games", icon:"🏓", bg:"linear-gradient(135deg,#0ea5e9,#1e40af)", name:"2 Player Pong", url:"https://games.civilinitiatives.org/sg-pong.html",
+  { group:"Scratch games", icon:"🏓", bg:"linear-gradient(135deg,#3749C0,#3749C0)", name:"2 Player Pong", url:"https://games.civilinitiatives.org/sg-pong.html",
     says:"Neon pong for two: arrows against W and S, spin off the paddles, first to 7 takes the match.", tags:["2 player"], where:"live" },
-  { group:"Just for fun", icon:"🕹️", bg:"linear-gradient(135deg,#db2777,#7c3aed)", name:"Arcade", url:"https://arcade.civilinitiatives.org/",
+  { group:"Just for fun", icon:"🕹️", bg:"linear-gradient(135deg,#AF53A6,#AF53A6)", name:"Arcade", url:"https://arcade.civilinitiatives.org/",
     says:"Robin Hop, Catapult Castle, Paper Toss, Penalty Shootout, Paper Plane, Block Drop, Doubles and Space Rocks. No questions - just games.", tags:["Fun"], where:"live" },
-  { group:"Just for fun", icon:"🧋", bg:"#a0522d", name:"Bubble Tea", url:"https://doodles.civilinitiatives.org/#boba", says:"Make the drinks your customers order - before they lose patience.", tags:["Doodle", "New"], where:"live" },
-  { group:"Just for fun", icon:"🎨", bg:"linear-gradient(135deg,#f08c00,#c2255c)", name:"All doodles", url:"https://doodles.civilinitiatives.org/", says:"14 little games: Snake, Hop Runner, Bomb Squad, Tower Stack, Quick Draw and more.", tags:["Doodle"], where:"live" },
-  { group:"Just for fun", icon:"🐍", bg:"#16a34a", name:"Snake", url:"https://doodles.civilinitiatives.org/#snake", says:"Eat the apples, don't eat yourself.", tags:["Doodle"], where:"live" },
-  { group:"Just for fun", icon:"🧱", bg:"#dc2626", name:"Brick Breaker", url:"https://doodles.civilinitiatives.org/#breakout", says:"Clear every brick.", tags:["Doodle"], where:"live" },
-  { group:"Just for fun", icon:"🔨", bg:"#92400e", name:"Whack-a-mole", url:"https://doodles.civilinitiatives.org/#mole", says:"30 seconds. Tap them before they hide.", tags:["Doodle"], where:"live" },
-  { group:"Just for fun", icon:"🎨", bg:"#7c3aed", name:"Colour Echo", url:"https://doodles.civilinitiatives.org/#echo", says:"Watch, then tap the colours back.", tags:["Doodle"], where:"live" },
-  { group:"Just for fun", icon:"⭐", bg:"#0369a1", name:"Star Catch", url:"https://doodles.civilinitiatives.org/#katch", says:"Catch stars, dodge rocks.", tags:["Doodle"], where:"live" },
-  { group:"Just for fun", icon:"🃏", bg:"#0f766e", name:"Pairs", url:"https://doodles.civilinitiatives.org/#pairs", says:"Find every matching pair.", tags:["Doodle"], where:"live" }
+  { group:"Just for fun", icon:"🧋", bg:"#B3761A", name:"Bubble Tea", url:"https://doodles.civilinitiatives.org/#boba", says:"Make the drinks your customers order - before they lose patience.", tags:["Doodle", "New"], where:"live" },
+  { group:"Just for fun", icon:"🎨", bg:"linear-gradient(135deg,#D88B18,#D88B18)", name:"All doodles", url:"https://doodles.civilinitiatives.org/", says:"14 little games: Snake, Hop Runner, Bomb Squad, Tower Stack, Quick Draw and more.", tags:["Doodle"], where:"live" },
+  { group:"Just for fun", icon:"🐍", bg:"#2C8D70", name:"Snake", url:"https://doodles.civilinitiatives.org/#snake", says:"Eat the apples, don't eat yourself.", tags:["Doodle"], where:"live" },
+  { group:"Just for fun", icon:"🧱", bg:"#D4442E", name:"Brick Breaker", url:"https://doodles.civilinitiatives.org/#breakout", says:"Clear every brick.", tags:["Doodle"], where:"live" },
+  { group:"Just for fun", icon:"🔨", bg:"#905D10", name:"Whack-a-mole", url:"https://doodles.civilinitiatives.org/#mole", says:"30 seconds. Tap them before they hide.", tags:["Doodle"], where:"live" },
+  { group:"Just for fun", icon:"🎨", bg:"#BE69B6", name:"Colour Echo", url:"https://doodles.civilinitiatives.org/#echo", says:"Watch, then tap the colours back.", tags:["Doodle"], where:"live" },
+  { group:"Just for fun", icon:"⭐", bg:"#232F81", name:"Star Catch", url:"https://doodles.civilinitiatives.org/#katch", says:"Catch stars, dodge rocks.", tags:["Doodle"], where:"live" },
+  { group:"Just for fun", icon:"🃏", bg:"#1F6651", name:"Pairs", url:"https://doodles.civilinitiatives.org/#pairs", says:"Find every matching pair.", tags:["Doodle"], where:"live" }
 ];
 var list = document.getElementById("list"), last = "";
 function h(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
