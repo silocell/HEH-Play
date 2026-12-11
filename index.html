@@ -14,14 +14,14 @@ if ((/^lab\./i.test(location.hostname) || /^\/HEH-(Homework|Launchpad)-Lab(\/|$)
 <style>
 /* Every game in one place. On the lab, the lab games are live; anything
    not yet on the real site is marked so testers know what they're trying. */
-:root{ --bg:#FBF8F3; --card:#FDFCF9; --ink:#14172E; --soft:#485293; --rule:#E0E3F4; --bar:#151932; }
+:root{ --bg:#F7F7F7; --card:#FBFBFB; --ink:#14172E; --soft:#485293; --rule:#E0E3F4; --bar:#151932; }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0E1020; --card:#151930; --ink:#E7E9F6; --soft:#9198CB; --rule:#22284C; --bar:#0A0C1A; } }
 :root[data-theme="dark"]{ --bg:#0E1020; --card:#151930; --ink:#E7E9F6; --soft:#9198CB; --rule:#22284C; --bar:#0A0C1A; }
 *{box-sizing:border-box} html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-.labbar{display:none;background:#BE69B6;color:#FDFCF9;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-align:center;padding:5px 12px;text-transform:uppercase}
-.labbar a{color:#FDFCF9;text-transform:none;letter-spacing:0;margin-left:10px} html.lab .labbar{display:block}
-.top{background:var(--bar);color:#FDFCF9;display:flex;align-items:center;gap:12px;padding:12px 18px}
+.labbar{display:none;background:#BE69B6;color:#FBFBFB;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-align:center;padding:5px 12px;text-transform:uppercase}
+.labbar a{color:#FBFBFB;text-transform:none;letter-spacing:0;margin-left:10px} html.lab .labbar{display:block}
+.top{background:var(--bar);color:#FBFBFB;display:flex;align-items:center;gap:12px;padding:12px 18px}
 .top b{font-size:1.15rem} .top .sp{flex:1} .top a{color:#C3C7E4;font-size:.85rem;text-decoration:none}
 main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
 h1{margin:0 0 4px} .muted{color:var(--soft)}
@@ -30,7 +30,7 @@ h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--so
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
 .game{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
 .game:hover{transform:translateY(-2px);border-color:#7C88D8}
-.icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;flex:none;color:#FDFCF9}
+.icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;flex:none;color:#FBFBFB}
 .game b{display:block;font-size:1.08rem}
 .game p{margin:4px 0 6px;color:var(--soft);font-size:.9rem}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
@@ -39,7 +39,7 @@ h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--so
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.live{background:#1B4C3D;color:#C7EBE0} :root:not([data-theme="light"]) .tag.lab{background:#4B2047;color:#E0E3F4} }
 :root[data-theme="dark"] .tag.live{background:#1B4C3D;color:#C7EBE0} :root[data-theme="dark"] .tag.lab{background:#4B2047;color:#E0E3F4}
 @media (prefers-reduced-motion: reduce){ .game{transition:none} .game:hover{transform:none} }
-.xbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#FDFCF9;
+.xbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#FBFBFB;
   font:700 22px/1 system-ui,sans-serif;text-decoration:none;border:2px solid rgba(255,255,255,.35);flex:none;margin-left:6px}
 .xbtn:hover{background:rgba(255,255,255,.26)}
 .xbtn:focus-visible{outline:3px solid #F3CD94;outline-offset:2px}
@@ -47,7 +47,7 @@ h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--so
 <script src="https://civilinitiatives.org/auth-store.js?b=20261026a"></script>
 <script src="https://civilinitiatives.org/games-gate.js?b=20261027h" data-kind="hub"></script>
 <link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261102a">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"><link rel="stylesheet" href="https://chausima.com/type.css?v=1"><script src="https://chausima.com/skicons.js?v=1" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="https://chausima.com/type.css?v=2"><script src="https://chausima.com/skicons.js?v=1" defer></script>
 </head>
 <body>
 <div class="labbar">Lab — things here are being tried out and may break <a href="https://civilinitiatives.org/">back to the Launchpad</a></div>
